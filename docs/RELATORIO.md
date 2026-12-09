@@ -166,7 +166,7 @@ O diagrama tem duas partes. O **núcleo** (`fronteira/`) tem as classes de domí
 - `python3 manage.py test`: 10 testes do site e do banco (carga de dados, cenários, páginas, formulário, log sem CPF completo e comparação memória × banco)
 
 
-## 12. Como executar
+## 10. Como executar
 
 ```bash
 pip install -r requirements.txt

@@ -165,22 +165,6 @@ O diagrama tem duas partes. O **núcleo** (`fronteira/`) tem as classes de domí
 - `pytest`: 11 testes do núcleo (analisadores, motor de risco, auditoria)
 - `python3 manage.py test`: 10 testes do site e do banco (carga de dados, cenários, páginas, formulário, log sem CPF completo e comparação memória × banco)
 
-## 10. Distribuição das tarefas
-
-> Preencher com os nomes da equipe.
-
-| Parte | Arquivos | Responsável |
-|---|---|---|
-| Banco de dados: tabelas, migrações, repositório em banco, carga dos dados e administração | `painel/models.py`, `repositorio_db.py`, `servicos.py`, `admin.py`, `management/` | |
-| Interface web: telas, formulário, rotas e CSS | `painel/views.py`, `urls.py`, `forms.py`, `templates/`, `static/`, `site_fronteira/` | |
-| Relatório, diagrama de classes, testes e repositório no GitHub | `docs/`, `painel/tests.py`, `tests/`, `README.md` | |
-
-## 11. Limitações e próximos passos
-
-- O reconhecimento facial continua simulado. O próximo passo é usar fotos reais com uma biblioteca de reconhecimento facial.
-- Os dados são fictícios e os pesos dos alertas são ilustrativos. Precisariam ser calibrados com dados reais.
-- O site não tem login para os agentes (só a área de administração). Num sistema real, cada consulta precisaria de usuário e permissão.
-- Ler a placa automaticamente por imagem e usar um banco maior que o SQLite.
 
 ## 12. Como executar
 

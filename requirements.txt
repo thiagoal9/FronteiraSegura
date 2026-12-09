@@ -1,3 +1,4 @@
-# O sistema usa apenas a biblioteca padrão do Python.
-# O pytest só é necessário para rodar os testes.
+# Interface web e banco de dados
+Django>=5.2,<7
+# Testes do núcleo (os testes do site rodam com: python manage.py test)
 pytest

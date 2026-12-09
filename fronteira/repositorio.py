@@ -33,6 +33,15 @@ class RepositorioDados:
     def todas_pessoas(self):
         return list(self._pessoas.values())
 
+    def todos_veiculos(self):
+        return list(self._veiculos.values())
+
+    def todas_travessias(self):
+        return list(self._travessias)
+
+    def todas_transacoes(self):
+        return list(self._transacoes)
+
     def travessias_da_pessoa(self, cpf, inicio, fim):
         itens = [t for t in self._travessias if t.cpf == cpf and inicio <= t.data_hora <= fim]
         itens.sort(key=lambda t: t.data_hora)

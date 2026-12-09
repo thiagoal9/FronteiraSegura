@@ -1,0 +1,72 @@
+digraph FronteiraSegura {
+  rankdir=TB; nodesep=0.35; ranksep=0.7; compound=true;
+  fontname="Helvetica"; labelloc=t; fontsize=20;
+  label="FronteiraSegura 2.0 - diagrama de classes";
+  node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#F7F8F5"];
+  edge [fontname="Helvetica", fontsize=9];
+
+  subgraph cluster_web { label="Interface web e persistência (painel / Django)"; style=filled; fillcolor="#E3ECF5"; color="#0B4F8A"; fontname="Helvetica-Bold";
+    Views [label="{views.py|painel()\lnova_abordagem()\ldemonstracao()\lavaliacoes()\lavaliacao_detalhe()\lbase_dados()\l}"];
+    Servicos [label="{servicos.py|avaliar_e_salvar()\lcapturar_rosto()\l}"];
+    RepoDB [label="{RepositorioDjango|buscar_pessoa()\lbuscar_veiculo()\ltodas_pessoas()\ltravessias_da_pessoa()\ltransacoes_da_pessoa()\l}", fillcolor="#FFF3CD"];
+    mPosto [label="{Posto (tabela)|nome\lcidade_brasil\lcidade_paraguai\l}"];
+    mPessoa [label="{Pessoa (tabela)|cpf\lnome\lembedding_facial\lantecedentes\lmandado_prisao\l}"];
+    mVeiculo [label="{Veiculo (tabela)|placa\lqueixa_roubo\l}"];
+    mTrav [label="{Travessia (tabela)|placa\lsentido\ldata_hora\l}"];
+    mTrans [label="{TransacaoBancaria (tabela)|tipo\lvalor\ldata_hora\l}"];
+    mAval [label="{Avaliacao (tabela)|placa\lsentido\lmomento\lpontuacao\lnivel\lrecomendacao\l}"];
+    mAlerta [label="{AlertaRegistrado (tabela)|codigo\ldescricao\lpontos\lorigem\l}"];
+    mCenario [label="{CenarioDemo (tabela)|titulo\ldescricao\lplaca\lembedding_capturado\l}"];
+  }
+
+  subgraph cluster_core { label="Núcleo do sistema (fronteira)"; style=filled; fillcolor="#EEF1EA"; color="#566069"; fontname="Helvetica-Bold";
+    Motor [label="{MotorRisco|repositorio\lconfig\lauditoria\lanalisadores\l|avaliar(verificacao)\l_classificar(pontuacao)\l}", fillcolor="#FFF3CD"];
+    Config [label="{ConfigRisco|limiar_facial\lpontos_*\lnivel_medio\lnivel_alto\l}"];
+    Repo [label="{RepositorioDados (memória)|adicionar_pessoa()\lbuscar_pessoa()\lbuscar_veiculo()\ltravessias_da_pessoa()\ltransacoes_da_pessoa()\l}"];
+    Audit [label="{RegistroAuditoria|caminho\lentradas\l|registrar(relatorio)\l}"];
+    Gerador [label="{GeradorDados|montar_cenarios()\lpopular_base()\l}"];
+    Analisador [label="{\<\<abstrata\>\>\nAnalisador|nome\lconfig\l|analisar(ctx)\l}", fillcolor="#E4E4E4"];
+    Ctx [label="{ContextoAnalise|verificacao\lveiculo\lproprietario\lcondutor\lrepositorio\l}"];
+    AFacial [label="{AnalisadorFacial|analisar()\l}"];
+    ACrim [label="{AnalisadorCriminal|analisar()\l}"];
+    ARota [label="{AnalisadorRota|analisar()\l_contar_bate_e_volta()\l}"];
+    ABanc [label="{AnalisadorBancario|analisar()\l_valor_atipico()\l_fracionamento()\l}"];
+    Verif [label="{VerificadorFacial|limiar\l|distancia()\lconfere()\lidentificar()\l}"];
+    dPessoa [label="{Pessoa|cpf, nome\lembedding_facial\lantecedentes\lmandado_prisao\l|cpf_mascarado\l}"];
+    dVeic [label="{Veiculo|placa\lproprietario_cpf\lqueixa_roubo\l}"];
+    dPosto [label="{PostoFronteira|nome\lcidade_brasil\lcidade_paraguai\l}"];
+    dTrav [label="{Travessia|cpf, placa\lposto, sentido\ldata_hora\l}"];
+    dTrans [label="{TransacaoBancaria|cpf, tipo\lvalor, data_hora\l}"];
+    dVerif [label="{Verificacao|placa\lembedding_capturado\lposto, sentido, momento\l}"];
+    dAlerta [label="{Alerta|codigo, descricao\lpontos, origem\l}"];
+    dRel [label="{RelatorioRisco|alertas, pontuacao\lnivel, recomendacao\lcondutor\l|texto()\l}"];
+    Enums [label="{\<\<enum\>\>\nNivelRisco / Sentido / TipoTransacao|BAIXO, MEDIO, ALTO\lBR_PY, PY_BR\lSAQUE, DEPOSITO\l}", fillcolor="#E4E4E4"];
+  }
+
+  // herança
+  edge [arrowhead=empty];
+  AFacial -> Analisador; ACrim -> Analisador; ARota -> Analisador; ABanc -> Analisador;
+  RepoDB -> Repo [style=dashed, label="mesma interface"];
+
+  // composição / uso
+  edge [arrowhead=open, style=solid];
+  Motor -> Analisador [label="usa 4", arrowhead=odiamond];
+  Motor -> Repo [label="usa (ou RepositorioDjango)"];
+  Motor -> Config; Motor -> Audit; Motor -> dRel [label="devolve"];
+  AFacial -> Verif; Analisador -> Config;
+  Analisador -> Ctx [label="recebe"];
+  Ctx -> dVerif; Ctx -> dVeic; Ctx -> dPessoa;
+  dRel -> dAlerta [arrowhead=diamond, label="1..*"];
+  dRel -> dVerif;
+  dVerif -> dPosto;
+  dTrav -> dPosto;
+  Gerador -> Repo [label="preenche"];
+  dVerif -> Enums [style=dotted]; 
+
+  Views -> Servicos; Servicos -> Motor [label="roda"]; Servicos -> RepoDB;
+  Views -> mAval [style=dashed]; Servicos -> mAval [label="grava"];
+  RepoDB -> mPessoa [style=dashed]; RepoDB -> mVeiculo [style=dashed]; RepoDB -> mTrav [style=dashed]; RepoDB -> mTrans [style=dashed];
+  mVeiculo -> mPessoa [label="N:1"]; mTrav -> mPessoa [label="N:1"]; mTrans -> mPessoa [label="N:1"];
+  mTrav -> mPosto [label="N:1"]; mAval -> mPosto [label="N:1"]; mAval -> mPessoa [label="condutor N:1"];
+  mAlerta -> mAval [label="N:1"]; mCenario -> mPosto [label="N:1"];
+}

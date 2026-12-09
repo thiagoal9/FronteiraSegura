@@ -1,0 +1,35 @@
+{% extends "painel/base.html" %}
+{% block titulo %}Base de dados - FronteiraSegura{% endblock %}
+{% block conteudo %}
+<h1>Base de dados</h1>
+<p class="sub">O que está gravado no SQLite: {{ pessoas|length }} pessoas, {{ veiculos|length }} veículos, {{ totais.travessias }} travessias e {{ totais.transacoes }} movimentações bancárias. Para cadastrar ou editar, use a <a href="{% url 'admin:index' %}">administração</a>.</p>
+
+<h2>Veículos</h2>
+<div class="tabela-rolagem">
+<table>
+  <thead><tr><th>Placa</th><th>Proprietário</th><th>Queixa de roubo</th></tr></thead>
+  <tbody>
+  {% for v in veiculos %}
+    <tr><td>{{ v.placa }}</td><td>{{ v.proprietario }}</td><td>{{ v.queixa_roubo|yesno:"Sim,Não" }}</td></tr>
+  {% empty %}
+    <tr><td colspan="3">Nenhum veículo cadastrado.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Pessoas</h2>
+<div class="tabela-rolagem">
+<table>
+  <thead><tr><th>Nome</th><th>CPF</th><th>Mandado</th><th>Antecedentes</th></tr></thead>
+  <tbody>
+  {% for p in pessoas %}
+    <tr><td>{{ p.nome }}</td><td>{{ p.cpf_mascarado }}</td><td>{{ p.mandado_prisao|yesno:"Sim,Não" }}</td>
+        <td>{{ p.antecedentes|join:", "|default:"nenhum" }}</td></tr>
+  {% empty %}
+    <tr><td colspan="4">Nenhuma pessoa cadastrada.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

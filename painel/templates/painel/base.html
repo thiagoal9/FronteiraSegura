@@ -1,0 +1,29 @@
+{% load static %}<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}FronteiraSegura{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'painel/estilo.css' %}">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="{% url 'painel:painel' %}">FronteiraSegura</a>
+    {% with atual=request.resolver_match.url_name %}
+    <nav>
+      <a href="{% url 'painel:painel' %}" {% if atual == 'painel' %}class="ativo"{% endif %}>Painel</a>
+      <a href="{% url 'painel:nova_abordagem' %}" {% if atual == 'nova_abordagem' %}class="ativo"{% endif %}>Nova abordagem</a>
+      <a href="{% url 'painel:demonstracao' %}" {% if atual == 'demonstracao' %}class="ativo"{% endif %}>Demonstração</a>
+      <a href="{% url 'painel:avaliacoes' %}" {% if atual == 'avaliacoes' or atual == 'avaliacao_detalhe' %}class="ativo"{% endif %}>Avaliações</a>
+      <a href="{% url 'painel:base_dados' %}" {% if atual == 'base_dados' %}class="ativo"{% endif %}>Base de dados</a>
+      <a href="{% url 'admin:index' %}">Administração</a>
+    </nav>
+    {% endwith %}
+  </header>
+  <main>
+    {% if messages %}<ul class="mensagens">{% for m in messages %}<li>{{ m }}</li>{% endfor %}</ul>{% endif %}
+    {% block conteudo %}{% endblock %}
+  </main>
+  <footer>Projeto acadêmico. Todos os dados são fictícios e o reconhecimento facial é simulado. A decisão final é sempre do agente.</footer>
+</body>
+</html>

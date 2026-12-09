@@ -1,0 +1,19 @@
+{% extends "painel/base.html" %}
+{% block titulo %}Avaliações - FronteiraSegura{% endblock %}
+{% block conteudo %}
+<h1>Avaliações</h1>
+<p class="sub">Histórico de tudo que já foi avaliado, guardado no banco de dados.</p>
+
+<div class="filtro">
+  <a href="{% url 'painel:avaliacoes' %}" {% if not nivel %}class="ativo"{% endif %}>Todas</a>
+  {% for n in niveis %}
+  <a href="?nivel={{ n }}" {% if nivel == n %}class="ativo"{% endif %}>{{ n }}</a>
+  {% endfor %}
+</div>
+
+{% if avaliacoes %}
+  {% include "painel/_tabela_avaliacoes.html" with lista=avaliacoes %}
+{% else %}
+  <p class="vazio">Nenhuma avaliação{% if nivel %} com risco {{ nivel }}{% endif %}. <a href="{% url 'painel:nova_abordagem' %}">Fazer uma nova abordagem</a>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "painel/base.html" %}
+{% block titulo %}{{ av.placa }} - FronteiraSegura{% endblock %}
+{% block conteudo %}
+<h1>Placa {{ av.placa }} {% include "painel/_selo.html" with nivel=av.nivel texto=av.get_nivel_display %}</h1>
+<p class="sub">{{ av.posto.nome }}, {{ av.get_sentido_display }}, em {{ av.momento|date:"d/m/Y H:i" }}</p>
+
+<div class="medidor-area">
+  <div class="medidor" role="img" aria-label="Pontuação {{ av.pontuacao }} de 100">
+    <div class="faixa baixo" style="width:{{ corte_medio }}%"></div>
+    <div class="faixa medio" style="width:{{ faixa_medio }}%"></div>
+    <div class="faixa alto" style="width:{{ faixa_alto }}%"></div>
+    <div class="marcador" style="left:{{ av.pontuacao }}%"><span>{{ av.pontuacao }}</span></div>
+  </div>
+  <div class="escala" aria-hidden="true">
+    <span style="left:0">0</span>
+    <span style="left:{{ corte_medio }}%">{{ corte_medio }}</span>
+    <span style="left:{{ corte_alto }}%">{{ corte_alto }}</span>
+    <span style="left:100%">100</span>
+  </div>
+</div>
+
+<dl class="dados">
+  <dt>Condutor</dt>
+  <dd>{% if av.condutor %}{{ av.condutor }}{% else %}não identificado na base{% endif %}</dd>
+</dl>
+
+<h2>Alertas</h2>
+{% if av.alertas.all %}
+<div class="tabela-rolagem">
+<table>
+  <thead><tr><th class="num">Pontos</th><th>Alerta</th><th>Motivo</th><th>Origem</th></tr></thead>
+  <tbody>
+  {% for a in av.alertas.all %}
+    <tr><td class="num">+{{ a.pontos }}</td><td><code>{{ a.codigo }}</code></td><td>{{ a.descricao }}</td><td>{{ a.origem }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="vazio">Nenhum alerta. Nada de suspeito foi encontrado nas quatro verificações.</p>
+{% endif %}
+
+<h2>Recomendação</h2>
+<p class="recomendacao">{{ av.recomendacao }}</p>
+
+<p><a class="botao" href="{% url 'painel:nova_abordagem' %}">Nova abordagem</a>
+   <a class="botao secundario" href="{% url 'painel:avaliacoes' %}">Voltar às avaliações</a></p>
+{% endblock %}

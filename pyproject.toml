@@ -1,7 +1,9 @@
 [project]
 name = "fronteira-segura"
-version = "0.1.0"
-description = "Análise de risco para rodovias de fronteira Brasil-Paraguai (versão inicial)"
+version = "0.2.0"
+description = "Análise de risco para rodovias de fronteira Brasil-Paraguai (interface web com Django e SQLite)"
+requires-python = ">=3.10"
+dependencies = ["Django>=5.2,<7"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

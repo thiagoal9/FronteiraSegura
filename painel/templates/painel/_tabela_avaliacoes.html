@@ -1,0 +1,17 @@
+<div class="tabela-rolagem">
+<table>
+  <thead><tr><th>Quando</th><th>Placa</th><th>Posto</th><th>Condutor</th><th>Risco</th><th class="num">Pontos</th></tr></thead>
+  <tbody>
+  {% for a in lista %}
+    <tr>
+      <td>{{ a.momento|date:"d/m/Y H:i" }}</td>
+      <td><a href="{% url 'painel:avaliacao_detalhe' a.pk %}">{{ a.placa }}</a></td>
+      <td>{{ a.posto.nome }}</td>
+      <td>{% if a.condutor %}{{ a.condutor }}{% else %}não identificado{% endif %}</td>
+      <td>{% include "painel/_selo.html" with nivel=a.nivel texto=a.get_nivel_display %}</td>
+      <td class="num">{{ a.pontuacao }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>

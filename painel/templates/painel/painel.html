@@ -1,0 +1,34 @@
+{% extends "painel/base.html" %}
+{% block conteudo %}
+<h1>Abordagens avaliadas</h1>
+<p class="sub">Cada abordagem cruza rosto, histórico criminal, rota e movimentação bancária e termina em um risco BAIXO, MÉDIO ou ALTO.</p>
+
+{% if not tem_dados %}
+  <div class="vazio">
+    <p>A base está vazia. Para carregar os dados fictícios de demonstração, rode no terminal:</p>
+    <pre>python manage.py carregar_demo</pre>
+  </div>
+{% else %}
+  <p><a class="botao" href="{% url 'painel:nova_abordagem' %}">Nova abordagem</a>
+     <a class="botao secundario" href="{% url 'painel:demonstracao' %}">Rodar cenários de demonstração</a></p>
+
+  <h2>Por nível de risco ({{ total }} no total)</h2>
+  <div class="resumo">
+    {% for c in contagem %}
+    <div>
+      {% include "painel/_selo.html" with nivel=c.nivel texto=c.nivel %}
+      <span class="trilho"><span class="barra {{ c.nivel|lower }}" style="display:block;width:{{ c.percentual }}%"></span></span>
+      <strong>{{ c.qtd }}</strong>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2>Mais recentes</h2>
+  {% if recentes %}
+    {% include "painel/_tabela_avaliacoes.html" with lista=recentes %}
+    <p><a href="{% url 'painel:avaliacoes' %}">Ver todas as avaliações</a></p>
+  {% else %}
+    <p class="vazio">Nenhuma abordagem avaliada ainda. Comece por uma nova abordagem ou rode a demonstração.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

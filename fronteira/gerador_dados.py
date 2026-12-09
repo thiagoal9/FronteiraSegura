@@ -85,10 +85,9 @@ class GeradorDados:
         repo.adicionar_veiculo(Veiculo(placa, pessoa.cpf, queixa_roubo))
         return placa
 
-    def montar_cenarios(self):
+    def montar_cenarios(self, agora=MOMENTO_DEMO):
         repo = RepositorioDados()
         self.popular_base(repo)
-        agora = MOMENTO_DEMO
         cenarios = []
 
         # 1: viajante ocasional (risco BAIXO)

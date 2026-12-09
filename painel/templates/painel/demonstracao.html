@@ -1,0 +1,31 @@
+{% extends "painel/base.html" %}
+{% block titulo %}Demonstração - FronteiraSegura{% endblock %}
+{% block conteudo %}
+<h1>Cenários de demonstração</h1>
+<p class="sub">Os mesmos seis casos da versão em terminal. Cada um roda o motor de risco com os dados do banco.</p>
+
+{% if cenarios %}
+<ul class="cenarios">
+  {% for c in cenarios %}
+  <li>
+    <div>
+      <strong>{{ c.titulo }}</strong>
+      <p>{{ c.descricao }}</p>
+    </div>
+    <form method="post">{% csrf_token %}
+      <input type="hidden" name="cenario" value="{{ c.pk }}">
+      <button class="botao secundario" type="submit">Avaliar</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+<form method="post">{% csrf_token %}
+  <button class="botao" type="submit" name="todos" value="1">Avaliar todos os cenários</button>
+</form>
+{% else %}
+<div class="vazio">
+  <p>Ainda não há cenários no banco. Rode no terminal:</p>
+  <pre>python manage.py carregar_demo</pre>
+</div>
+{% endif %}
+{% endblock %}
